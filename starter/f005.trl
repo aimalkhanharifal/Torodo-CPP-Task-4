@@ -1,0 +1,5 @@
+recipe "c39" version9 2;
+let yellow = r - b;
+reject "c" when ((((length)))) > ((1mm));
+reject "b" when -length * 2 + 3mm * 4 / 2 > -1mm;
+reject "a" when not yellow > 40 and

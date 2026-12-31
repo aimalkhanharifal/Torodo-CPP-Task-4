@@ -1,0 +1,24 @@
+# Dhanvel Rice Mill (fictional), Bilaspur district.
+# Recipe for TS-64 firmware 3. Written by the mill's QC desk, 2 December 2026.
+recipe "Dhanvel medium slender v2" version 2;
+
+# Lanes 0 and 63 have no valves fitted, so nothing there can be blown out.
+accept when lane == 0 or lane == 63;
+
+reject "foreign" when hint in {stone, paddy, husk};
+
+let yellowness = r - b;
+reject "discoloured" when yellowness > 40;
+
+# Our whole-grain average is 6.2 mm. Below three quarters of that is broken.
+# The lab rounds lengths to one decimal, so we do the same.
+let whole_length = 6.2mm;
+reject "broken" when round(length, 1) < 0.75 * whole_length;
+
+reject "chalky" when chalk >= 15%;
+
+# Long, very thin "kernels" are nearly always husk slivers.
+let aspect = length / width;
+reject "sliver" when aspect > 4.2 and width between 0.8mm and 1.5mm;
+
+accept otherwise;

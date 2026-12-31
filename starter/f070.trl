@@ -1,0 +1,21 @@
+# Ambrakh Agro Mill (fictional), Durg district.
+# Recipe for TS-64 firmware 3, long-grain line.
+recipe "Ambrakh long grain v2" version 2;
+
+reject "foreign" when not (hint in {kernel});
+
+let yellow = r - b;
+let warm = r - g;
+# Strongly yellow grains, and dark reddish ------------------------------------------------------------------grains (heat damage in the dryer).
+reject "discoloured" when yellow > 38 or warm > 14 and g < 190;
+
+reject "broken" when length < 5.2mm;
+reject "chalky" when chalk >= 12%;
+reject "thin" when width < 1.65mm;
+
+# A kernel's area is close to 0.8 x length x width. A big gap means two
+# grains touching, or a grain standing on its edge.
+let expected_area = 0.8 * length * width;
+reject "odd shape" when abs(area - expected_area) > 1.2mm2;
+
+accept otherwise;
