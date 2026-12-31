@@ -1,0 +1,4 @@
+recipe "fuzz" version 2;
+reject "a" when )))) length (((( ;
+}}}}
+accept otherwise;

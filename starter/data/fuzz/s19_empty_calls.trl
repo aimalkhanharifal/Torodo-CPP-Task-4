@@ -1,0 +1,3 @@
+recipe "fuzz" version 2;
+reject "a" when abs() > min(,) and max(1,) < round();
+accept otherwise;

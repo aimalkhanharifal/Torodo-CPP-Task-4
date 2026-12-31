@@ -1,0 +1,2 @@
+recipe "fuzz" version 2;
+reject "a" when length < 4.
