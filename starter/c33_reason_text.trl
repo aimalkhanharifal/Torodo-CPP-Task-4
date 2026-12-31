@@ -1,6 +1,0 @@
-recipe "c33" version 2;
-reject "Broken" when length < 4.5mm;
-reject "" when chalk > 30%;
-reject "too long a reason for the sorter screen" when length > 9mm;
-reject "odd shape-2" when area > 20mm2;
-accept otherwise;
