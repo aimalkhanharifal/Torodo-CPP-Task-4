@@ -1,6 +1,0 @@
-accept otherwise;
-reject "b" when hint in {stone, rock};
-reject "a" when hint in {stone, paddy, husk};
-reject "c" when length in {stone};
-reject "d" when hnit in {stones};
-recipe "c19" version 2;
