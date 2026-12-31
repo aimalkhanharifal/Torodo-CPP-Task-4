@@ -1,4 +1,0 @@
-recipe "c25" version 2;
-reject "broken" when length < 4.5mm
-reject "chalky" when chalk > 20%;
-accept otherwise;
