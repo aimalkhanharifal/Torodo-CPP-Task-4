@@ -1,4 +1,0 @@
-recipe "c10" version 2;
-reject "yellow" when yellowness > 40;
-let yellowness = r - b;
-accept otherwise;
