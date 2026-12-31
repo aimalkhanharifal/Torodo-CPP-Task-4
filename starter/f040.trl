@@ -1,3 +1,0 @@
-reject "b" when round(length, 5) < 4.9mm;
-rth, 5) < 4.9mm;
-reject "a" when round(len "a" w
