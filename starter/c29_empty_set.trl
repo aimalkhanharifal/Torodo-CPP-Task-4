@@ -1,3 +1,0 @@
-recipe "c29" version 2;
-reject "a" when hint in {};
-accept otherwise;
