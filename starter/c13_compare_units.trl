@@ -1,5 +1,0 @@
-recipe "c13" version 2;
-reject "chalky" when chalk >= 14;
-reject "broken" when length < 4.5;
-reject "yellow" when r - b > 40;
-accept otherwise;
