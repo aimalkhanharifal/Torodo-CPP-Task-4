@@ -1,5 +1,0 @@
-recipe "c18" version 2;
-reject "a" when length between 4mm and 5mm and chalk > 2%;
-reject "b" when length between 4mm and 5;
-reject "c" when hint between 1 and 2;
-accept otherwise;
