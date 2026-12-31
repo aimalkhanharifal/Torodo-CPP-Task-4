@@ -1,0 +1,3 @@
+recipe "c11" version 2;
+let total = total + 1;
+accept otherwise;

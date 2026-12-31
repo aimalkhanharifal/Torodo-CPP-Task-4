@@ -1,0 +1,3 @@
+recipe "c32" version 2;
+reject "broken when length < 4.5mm;
+accept otherwise;

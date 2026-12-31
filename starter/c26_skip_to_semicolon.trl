@@ -1,0 +1,4 @@
+recipe "c26" version 2;
+reject "a" when length < ;
+reject "b" when chlk > 2%;
+accept otherwise;

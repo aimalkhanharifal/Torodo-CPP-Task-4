@@ -1,0 +1,5 @@
+recipe "c14" version 2;
+let a = length + chalk;
+reject "odd" when a > 2mm;
+let c = length - 1;
+accept otherwise;

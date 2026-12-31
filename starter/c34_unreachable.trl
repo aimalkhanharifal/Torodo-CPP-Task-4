@@ -1,0 +1,6 @@
+recipe "c34" version 2;
+reject "a" when chalk > 30%;
+accept otherwise;
+reject "b" when length < 4mm;
+let x = 1;
+accept otherwise;

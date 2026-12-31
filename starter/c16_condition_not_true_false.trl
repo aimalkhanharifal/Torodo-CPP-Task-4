@@ -1,0 +1,6 @@
+recipe "c16" version 2;
+reject "a" when length + 1mm;
+reject "b" when (r - b);
+let h = hint;
+reject "c" when h;
+accept otherwise;

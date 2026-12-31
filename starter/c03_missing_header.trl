@@ -1,0 +1,3 @@
+# This file forgot its header line.
+reject "broken" when length < 4.5mm;
+accept otherwise;

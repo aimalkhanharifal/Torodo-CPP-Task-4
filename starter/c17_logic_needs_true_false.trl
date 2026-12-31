@@ -1,0 +1,5 @@
+recipe "c17" version 2;
+reject "a" when length > 4mm and r;
+reject "b" when not chalk;
+reject "c" when (length > 4mm) == true;
+accept otherwise;

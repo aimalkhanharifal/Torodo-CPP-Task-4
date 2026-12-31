@@ -1,0 +1,4 @@
+recipe "c24" version 2;
+reject "a" when -length < -(-4mm);
+reject "b" when -length < -1;
+accept otherwise;
