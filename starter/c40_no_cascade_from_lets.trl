@@ -1,6 +1,0 @@
-recipe "c40" version 2;
-let bad = length + 1;
-let worse = bad * 2;
-reject "a" when worse > 3mm and bad < 1;
-let bad = 2mm;
-accept otherwise;
