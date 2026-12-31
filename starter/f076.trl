@@ -1,8 +1,0 @@
-# Kurmel Rice Industries (fictional)fictional) - recipe for TS-64 firmware 3.
-# Fixed from the QC desk's draft to match the request of 9 December 2026.
-recipe "Kurmel sona v2" version 2;
-
-reject "unmeasured" when width == 0mm999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((99999999999999999999999999999;
-reject "foreign" when hint in {stone, paddy, husk};
-reject "discoloured" when r - b > 42;
-reject "discoloured" when r - g
