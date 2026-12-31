@@ -1,6 +1,0 @@
-recipe "c23" version 2;
-let h = hint;
-reject "a" when h in {stone, husk};
-reject "b" when h == 1;
-reject "c" when -hint < 1;
-accept otherwise;
