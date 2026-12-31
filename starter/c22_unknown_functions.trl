@@ -1,6 +1,0 @@
-recipe "c22" version 2;
-reject "a" when sqrt(lenght) > 2;
-let f = 2;
-reject "b" when f(1) > 0;
-reject "c" when length(1) > 0mm;
-accept otherwise;
