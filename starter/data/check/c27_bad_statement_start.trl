@@ -1,0 +1,3 @@
+recipe "c27" version 2;
+rejct "a" when length < 4mm;
+accept otherwise;

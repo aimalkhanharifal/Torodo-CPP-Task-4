@@ -1,0 +1,3 @@
+recipe "c09" version 2;
+reject "broken" when lenght < 4.5mm;
+accept otherwise;

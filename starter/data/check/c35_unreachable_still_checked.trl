@@ -1,0 +1,3 @@
+recipe "c35" version 2;
+reject "rest" otherwise;
+reject "b" when lenght < 4mm;
