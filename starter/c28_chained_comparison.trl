@@ -1,3 +1,0 @@
-recipe "c28" version 2;
-reject "a" when 1mm < length < 9mm;
-accept otherwise;
