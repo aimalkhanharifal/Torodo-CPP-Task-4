@@ -1,3 +1,0 @@
-recipe "c30" version 2;
-reject "a" when length < 4 mm;
-accept otherwise;
