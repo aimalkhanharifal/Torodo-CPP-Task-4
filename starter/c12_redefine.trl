@@ -1,7 +1,0 @@
-recipe "c12" version 2;
-let length = 5mm;
-let limit = 40;
-let limit = 45;
-let round = 2;
-reject "yellow" when r - b > limit;
-accept otherwise;
