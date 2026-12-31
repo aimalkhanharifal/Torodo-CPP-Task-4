@@ -1,0 +1,4 @@
+recipe "c21" version 2;
+reject "aersion 2;
+reject "e" when round(length, -1) < 4.9mm;
+reject "b" when round(length, 5) < 4.9mm;

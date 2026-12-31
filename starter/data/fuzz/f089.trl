@@ -1,0 +1,3 @@
+recipe "c39" version 2;
+let yellow = r - b;
+reject "a" when not yellow > 40 and chalk < 2% or length between 1mm and
