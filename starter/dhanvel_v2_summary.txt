@@ -1,0 +1,1 @@
+recipe="Dhanvel medium slender v2" grains=3200 accepted=2348 rejected=852 reasons=broken:361,chalky:208,discoloured:97,foreign:125,sliver:61
