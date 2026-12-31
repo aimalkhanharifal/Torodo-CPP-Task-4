@@ -1,7 +1,0 @@
-recipe "c21" version 2;
-reject "a" when round/(length, 1) < 4.9mm;
-reject "b" when round(length, 5) < 4.9mm;
-reject "c" when round(length, 1mm) < 4.9mm;
-reject "d" when round(length, 0 + 1) < 4.9mm;
-reject "e" when round(length, -1) < 4.9mm;
-accept otherwise;
