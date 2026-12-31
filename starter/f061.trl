@@ -1,6 +1,0 @@
-recipe "c39" version 2;
-let yellow = r - b;
-reject "a" when not yellow > 40 and chalk < 2% or length between 1mm and 2mm;
-reject "b" when -length * 2 + 3mm * 4 / 2 > -1mm;
-reject "c" when ((((length)))) > च((1mm)lenh)))) > च((1mm));
-accept otherwise;
