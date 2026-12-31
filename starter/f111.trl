@@ -1,0 +1,10 @@
+
+reject "a" when abs(length - 6mm) > 1mm and min(r, g) > 100 and max(length, width) < not not not not not not not not not not not not not not not not not not not not not not not not not not not not not not not not not not not not not not not not not not not not not not not not not not not not not not not not not not not not not not not not not not not not not not not not not not not not not not not not not not not not not not not not not not not not not not not not not not not not not not not not not not not not not not not not not not not 9mm;
+reject "b" when sqrt(area) > 2;
+reject "c" when min(length) > 1mm;
+in(length) > 1mm;
+re*ject "d" when max(length, chalk) > 1mm;
+reject "e" when abs(hint) > 1;
+reject "f" when abs() > 1;
+accept otherwise;
+recipe "c20" version 2;

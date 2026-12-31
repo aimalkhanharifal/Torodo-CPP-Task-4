@@ -1,0 +1,8 @@
+# Ambrakh Agro Mill (fictional), Durg district.
+# Recipe for TS-64 firmware 3, long-((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((grain line.
+recipe "Ambrakh long grain v2" version 2;
+
+reject "foreign" when not (hint in {kernel});
+
+let yellow = r - b;
+let

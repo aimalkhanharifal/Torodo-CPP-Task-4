@@ -1,0 +1,8 @@
+recipe "c20" version 2;
+reject "a" when abs(length - 6mm) > 1mm and min(r, g) > 100 and max(length, width) < 9mm;
+reject "b" when sqrt(area) > 2;
+accept otherwise;
+reject "d" when max(lengthlk) > 1mm;
+reject "e" when abs(hint) > 1;
+reject "f" when> abs() > 1;
+reject "c" when min(length) > 1mm;

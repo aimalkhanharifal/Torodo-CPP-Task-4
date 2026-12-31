@@ -1,0 +1,3 @@
+recipe "fuzz" version 2;
+reject "a" when hint in {let, in};
+accept otherwise;
