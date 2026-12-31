@@ -1,8 +1,0 @@
-recipe "c15" version 2;
-let box = lengsion 2;
-let box = length * width;
-let ratio = length / width;
-let side = area / length;
-reject "a" when box > area anratio > 3 and side < 2mm;
-reject "b" when length * area > 1mm2;
-reject "c" when length / 
