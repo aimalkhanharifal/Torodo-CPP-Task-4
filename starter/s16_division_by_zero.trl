@@ -1,3 +1,0 @@
-recipe "fuzz" version 2;
-reject "a" when length / 0 > 1mm;
-accept otherwise;
