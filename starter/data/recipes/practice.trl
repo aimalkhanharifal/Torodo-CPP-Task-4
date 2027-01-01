@@ -1,0 +1,11 @@
+recipe "Practice Recipe" version 2;
+
+reject "short" when length < 4.5mm;
+
+reject "thin" when width < 1.5mm;
+
+reject "yellow" when r > 200 and b < 150;
+
+reject "chalky" when chalk > 15%;
+
+accept otherwise;
