@@ -1,3 +1,0 @@
-recipe "चावल" version 2;
-reject "पत्थर" when hint in {stone};
-accept otherwise;
