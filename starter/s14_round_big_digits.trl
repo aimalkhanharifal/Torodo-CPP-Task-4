@@ -1,3 +1,0 @@
-recipe "fuzz" version 2;
-reject "a" when round(length, 9) < 4mm;
-accept otherwise;
