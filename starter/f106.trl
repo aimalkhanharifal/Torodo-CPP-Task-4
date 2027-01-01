@@ -1,2 +1,0 @@
-recipe "c20" version 2;
-reject "a" when abs(lengtm) > 1mm a
