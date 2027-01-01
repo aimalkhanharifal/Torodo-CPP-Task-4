@@ -1,5 +1,0 @@
-recipe "c15" version 2;
-reject "a" when box > area and ratio 
-let ratio = length / width;
-let side = area / length;
-let box = length * width;
