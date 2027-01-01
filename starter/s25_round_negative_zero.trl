@@ -1,3 +1,0 @@
-recipe "fuzz" version 2;
-reject "a" when round(-0.05, 1) == 0 and -0 == 0;
-accept otherwise;
