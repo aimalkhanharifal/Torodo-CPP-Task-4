@@ -3,6 +3,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <sstream>
 
 namespace trl {
 
@@ -12,25 +13,25 @@ Decision Evaluator::decide(const Grain& g) {
     for (const Stmt& s : recipe_.statements) {
         if (s.kind == StmtKind::Let) {
             if (s.expr) {
-                Value v = eval(*s.expr, g);
-                lets_[s.name] = v;
+                lets_[s.name] = eval(*s.expr, g);
             }
             continue;
         }
 
-        bool matches = s.otherwise;
+        bool fires = s.otherwise;
 
-        if (!s.otherwise && s.expr) {
-            Value condition = eval(*s.expr, g);
-            matches = condition.b;
+        if (!fires && s.expr) {
+            fires = eval(*s.expr, g).b;
         }
 
-        if (matches) {
+        if (fires) {
             Decision result;
+
             if (s.kind == StmtKind::Reject) {
                 result.reject = true;
                 result.reason = s.reason;
             }
+
             return result;
         }
     }
@@ -56,41 +57,44 @@ Evaluator::Value Evaluator::eval(const Expr& e, const Grain& g) {
         if (e.vt.type == Type::Sym) {
             result.type = Type::Sym;
             result.sym = g.hint;
-        } else {
+            return result;
+        }
+
+        {
             auto it = lets_.find(e.name);
             if (it != lets_.end()) {
                 return it->second;
             }
-            result.type = Type::Num;
-            result.num = feature_number(g, e.name);
         }
+
+        result.type = Type::Num;
+        result.num = feature_number(g, e.name);
         return result;
 
     case ExprKind::Unary: {
-        Value child = eval(*e.args[0], g);
+        Value value = eval(*e.args[0], g);
 
         if (e.name == "not") {
             result.type = Type::Bool;
-            result.b = !child.b;
+            result.b = !value.b;
         } else {
             result.type = Type::Num;
-            result.num = -child.num;
+            result.num = -value.num;
         }
+
         return result;
     }
 
     case ExprKind::Binary: {
-        const std::string& op = e.name;
-
         Value left = eval(*e.args[0], g);
 
-        if (op == "and" && !left.b) {
+        if (e.name == "and" && !left.b) {
             result.type = Type::Bool;
             result.b = false;
             return result;
         }
 
-        if (op == "or" && left.b) {
+        if (e.name == "or" && left.b) {
             result.type = Type::Bool;
             result.b = true;
             return result;
@@ -98,34 +102,40 @@ Evaluator::Value Evaluator::eval(const Expr& e, const Grain& g) {
 
         Value right = eval(*e.args[1], g);
 
-        if (op == "and" || op == "or") {
+        if (e.name == "and" || e.name == "or") {
             result.type = Type::Bool;
-            result.b = (op == "and") ? (left.b && right.b)
-                                     : (left.b || right.b);
-        } else if (op == "+") {
+            result.b = (e.name == "and")
+                ? left.b && right.b
+                : left.b || right.b;
+        } else if (e.name == "+") {
             result.type = Type::Num;
             result.num = left.num + right.num;
-        } else if (op == "-") {
+        } else if (e.name == "-") {
             result.type = Type::Num;
             result.num = left.num - right.num;
-        } else if (op == "*") {
+        } else if (e.name == "*") {
             result.type = Type::Num;
             result.num = left.num * right.num;
-        } else if (op == "/") {
+        } else if (e.name == "/") {
             if (right.num == 0.0) {
-                throw RuntimeError("division by zero");
+                std::ostringstream message;
+                message << "division by zero at line " << e.line
+                        << ", column " << e.col
+                        << " for grain " << g.id;
+                throw RuntimeError(message.str());
             }
+
             result.type = Type::Num;
             result.num = left.num / right.num;
         } else {
             result.type = Type::Bool;
 
-            if (op == "<") result.b = left.num < right.num;
-            else if (op == "<=") result.b = left.num <= right.num;
-            else if (op == ">") result.b = left.num > right.num;
-            else if (op == ">=") result.b = left.num >= right.num;
-            else if (op == "==") result.b = left.num == right.num;
-            else if (op == "!=") result.b = left.num != right.num;
+            if (e.name == "<") result.b = left.num < right.num;
+            else if (e.name == "<=") result.b = left.num <= right.num;
+            else if (e.name == ">") result.b = left.num > right.num;
+            else if (e.name == ">=") result.b = left.num >= right.num;
+            else if (e.name == "==") result.b = left.num == right.num;
+            else if (e.name == "!=") result.b = left.num != right.num;
         }
 
         return result;
@@ -137,7 +147,7 @@ Evaluator::Value Evaluator::eval(const Expr& e, const Grain& g) {
         Value high = eval(*e.args[2], g);
 
         result.type = Type::Bool;
-        result.b = value.num >= low.num && value.num <= high.num;
+        result.b = low.num <= value.num && value.num <= high.num;
         return result;
     }
 
@@ -153,11 +163,13 @@ Evaluator::Value Evaluator::eval(const Expr& e, const Grain& g) {
                 break;
             }
         }
+
         return result;
     }
 
     case ExprKind::Call: {
         std::vector<Value> args;
+
         for (const auto& arg : e.args) {
             args.push_back(eval(*arg, g));
         }
@@ -171,7 +183,7 @@ Evaluator::Value Evaluator::eval(const Expr& e, const Grain& g) {
         } else if (e.name == "max") {
             result.num = std::max(args[0].num, args[1].num);
         } else if (e.name == "round") {
-            const double factor = std::pow(10.0, args[1].num);
+            double factor = std::pow(10.0, args[1].num);
             result.num = std::round(args[0].num * factor) / factor;
         }
 
