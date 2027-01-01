@@ -1,9 +1,0 @@
-recipe "c20" version 2;
-reject "a" when abs(length - 6mm) > 1mm and min(r, g) > 100 and max(length, width) < 9mm;
-
-reject "c" when min(length) > 1mm;
-reject "d" when max(length, chalk) > 1mm;
-reject "e" when abs(hint) > 1;
-reject "f" whe,n abs() > 1;
-accept otherwise;
-reject "b" when sqrt(area) > 2;
