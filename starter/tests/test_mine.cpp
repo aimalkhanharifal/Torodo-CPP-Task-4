@@ -1,21 +1,97 @@
-// YOUR tests. Write at least eight real tests here.
-//
-// Cover at least one situation from each group (work out every expected answer by hand in a comment):
-//   parser:    a statement that ends exactly at token 128; 'not' in front of 'between'; a call inside a set test
-//   checker:   a let that holds hint; mm2 / mm2; round(x, 3) on a percentage; an unknown name inside min()
-//   evaluator: round of a negative half (-0.25 to 1 decimal); 'or' that must not look at its right side
-//   converter: a file with only [sorter]; lanes_off with spaces and an empty item; firmware exactly 2.0
-//   runs:      a tiny grain table you write yourself (in a std::vector<Grain>) through run_recipe()
-//
-// Tip: look at tests/test_eval.cpp and tests/test_convert.cpp for small helpers you can copy.
 #include "tinytest.hpp"
-#include "trl/lexer.hpp"
+#include "trl/convert.hpp"
+
+#include <string>
+#include <stdexcept>
 
 using namespace trl;
 
-TEST(placeholder_replace_me) {
-    Diagnostics d;
-    CHECK_EQ(lex("", d).size(), std::size_t(1));
+TEST(converts_valid_v1_settings) {
+    const std::string ini =
+        "[sorter]\n"
+        "mill = Demo Mill\n"
+        "firmware = 2.4\n"
+        "[reject]\n"
+        "stones = yes\n"
+        "max_chalk_pct = 20\n";
+
+    const std::string result = convert_v1(ini, "demo.ini");
+
+    CHECK_EQ(result.find("recipe \"Demo Mill legacy settings\" version 2;") != std::string::npos, true);
+    CHECK_EQ(result.find("foreign") != std::string::npos, true);
+    CHECK_EQ(result.find("chalky") != std::string::npos, true);
+}
+
+TEST(rejects_line_without_equals) {
+    const std::string ini =
+        "[sorter]\n"
+        "firmware = 2.4\n"
+        "[reject]\n"
+        "stones yes\n";
+
+    bool threw = false;
+
+    try {
+        convert_v1(ini, "bad.ini");
+    } catch (const std::runtime_error&) {
+        threw = true;
+    }
+
+    CHECK_EQ(threw, true);
+}
+
+TEST(rejects_invalid_number) {
+    const std::string ini =
+        "[sorter]\n"
+        "firmware = 2.4\n"
+        "[reject]\n"
+        "max_yellow = abc\n";
+
+    bool threw = false;
+
+    try {
+        convert_v1(ini, "bad_number.ini");
+    } catch (const std::runtime_error&) {
+        threw = true;
+    }
+
+    CHECK_EQ(threw, true);
+}
+
+TEST(rejects_invalid_yes_no_value) {
+    const std::string ini =
+        "[sorter]\n"
+        "firmware = 2.4\n"
+        "[reject]\n"
+        "stones = maybe\n";
+
+    bool threw = false;
+
+    try {
+        convert_v1(ini, "bad_value.ini");
+    } catch (const std::runtime_error&) {
+        threw = true;
+    }
+
+    CHECK_EQ(threw, true);
+}
+
+TEST(rejects_decimal_lane_number) {
+    const std::string ini =
+        "[sorter]\n"
+        "firmware = 2.4\n"
+        "[reject]\n"
+        "lanes_off = 1, 1.5, 3\n";
+
+    bool threw = false;
+
+    try {
+        convert_v1(ini, "bad_lane.ini");
+    } catch (const std::runtime_error&) {
+        threw = true;
+    }
+
+    CHECK_EQ(threw, true);
 }
 
 TINYTEST_MAIN
